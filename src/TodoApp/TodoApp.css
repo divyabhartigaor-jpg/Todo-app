@@ -1,0 +1,237 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0e2241 25%,#1d3f76, #5f99f6 100%);
+    margin: 0;
+    padding: 0;
+}
+
+.todo-container {
+    position: relative;
+    max-width: 500px;
+    margin: 60px auto;
+    box-sizing: border-box;
+    background: rgb(204, 204, 206);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: #0a0505 2px 2px 10px, #0a0505 20px 20px 40px;
+}
+
+.confetti-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    display: block;
+}
+
+.confetti-message {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.9rem 1.4rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f346e;
+    font-weight: 700;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px rgba(15, 52, 110, 0.15);
+}
+
+.confetti-piece {
+    position: absolute;
+    top: 0;
+    width: 9px;
+    height: 18px;
+    border-radius: 4px;
+    opacity: 0;
+    animation: popshoot 1.4s ease-out forwards;
+}
+
+@keyframes popshoot {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(220px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.todo-container h1 {
+    text-align: center;
+    color: rgb(11, 14, 15);
+    
+}
+
+form{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+form input {
+    flex: 1 1 220px;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    
+}
+
+form button {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: #0f346e;
+    color: rgb(249, 251, 252);
+    cursor: pointer;
+}
+
+.completion-chart {
+    flex: 1 1 100%;
+    min-width: 240px;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: rgba(15, 52, 110, 0.1);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(15, 52, 110, 0.25);
+}
+
+.chart-header {
+    color: #0f346e;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.chart-bar {
+    width: 100%;
+    height: 0.9rem;
+    background: #d9d9df;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f346e 0%, #1b61e8 100%);
+    border-radius: 999px 0 0 999px;
+    transition: width 0.3s ease;
+}
+
+.chart-label {
+    font-size: 0.92rem;
+    color: #111827;
+    font-weight: 600;
+}
+
+.pie-chart-wrapper {
+    display: grid;
+    grid-template-columns: 110px auto;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.pie-chart {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,0.6);
+}
+
+.pie-center {
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-weight: 700;
+    color: #0f346e;
+}
+
+.pie-center span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.pie-legend {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.85);
+    color: #111827;
+}
+
+.legend.completed::before,
+.legend.pending::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend.completed::before {
+    background: #0f346e;
+}
+
+.legend.pending::before {
+    background: #fadb14;
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+.todo-list li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    margin-top: auto;
+    background-color:#0e1e4b;
+    border-radius: 0.5rem;
+    border-bottom: 1px solid #ccc;
+}
+
+
+.todo-list li.completed {
+    text-decoration: line-through;
+    color:#065648;
+}
+
+.todo-list li span {
+    cursor: pointer;
+    color: #eee6ed;
+}
+
+.todo-list li button {
+    padding: 0.4rem 0.8rem;
+    font-size: 1.2rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: #7191c6;
+    color: rgb(249, 251, 252);
+    cursor: pointer;
+}
